@@ -2426,6 +2426,9 @@ void RouteController::initRoutes(crow::App<> &app)
         .methods(crow::HTTPMethod::POST)([this](const crow::request &req, crow::response &res)
                                          { employerPostListing(req, res); });
 
+    CROW_ROUTE(app, "/employer/createEmployer")
+        .methods(crow::HTTPMethod::DELETE)([this](const crow::request &req, crow::response &res)
+                                           { employerCreateEmployer(req, res); });
     CROW_ROUTE(app, "/employer/deleteListing")
         .methods(crow::HTTPMethod::DELETE)([this](const crow::request &req, crow::response &res)
                                            { employerDeleteListing(req, res); });
